@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style projet jdid.css">
+</head>
+<body class="p1">
+
+        <p><input type="text" id="i1" placeholder="Title" class="p2"></p>
+        <p><input type="text" id="i2" placeholder="Price" class="p3"> <input type="text" id="i3" placeholder="Taxs" class="p3"> <input type="text" id="i4" placeholder="Ads" class="p3"> <input type="text" id="i5" placeholder="Discount" class="p3"></p>
+        <p><input type="text" id="i6" placeholder="Count" class="p2"></p>
+        <p><input type="text" id="i7" placeholder="Category" class="p2"></p>
+        <p><button class="p4" id="create">Create</button></p>
+        <p><button class="p4" id="clian">Empty the boxes</button></p>
+
+        <table  class="p5">
+            <thead>
+                <tr><td>TITLE</td> <td>PRICE</td> <td>TAXS</td> <td>ADS</td> <td>DISCOUNT</td><td>COUNT</td> <td>CATEGORY</td> <td>EDIT</td> <td>DELET</td> </tr>
+            </thead>
+
+            <tbody id="tbody"></tbody>
+        </table>
+
+    <script>
+        document.getElementById("create").onclick=function () {
+            let input1=document.getElementById("i1");
+            let input2=document.getElementById("i2");
+            let input3= document.getElementById("i3");
+            let input4=document.getElementById("i4");
+            let input5=document.getElementById("i5");
+            let input6=document.getElementById("i6");
+            let input7=document.getElementById("i7");
+            if (input1.value===""||input2.value===""||input3.value===""||input4.value===""||input5.value===""||input6.value===""||input7.value==="") {
+                alert("you have an error");
+            }else{
+                let tbody=document.getElementById("tbody");
+                let tr= document.createElement("tr");
+                let td1= document.createElement("td");
+                let td2= document.createElement("td");
+                let td3=document.createElement("td");
+                let td4=document.createElement("td");
+                let td5= document.createElement("td");
+                let td6= document.createElement("td");
+                let td7= document.createElement("td");
+                let td8= document.createElement("td");
+                let td9= document.createElement("td");
+                let button1= document.createElement("button");
+                let button2= document.createElement("button");
+                button1.innerHTML="EDIT";
+                button2.innerHTML="DELET";
+                tbody.append(tr);
+                tr.append(td1);
+                tr.append(td2);
+                tr.append(td3);
+                tr.append(td4);
+                tr.append(td5);
+                tr.append(td6);
+                tr.append(td7);
+                tr.append(td8);
+                tr.append(td9);
+
+                td1.innerHTML=input1.value;
+                td2.innerHTML=input2.value;
+                td3.innerHTML=input3.value;
+                td4.innerHTML=input4.value;
+                td5.innerHTML=input5.value;
+                td6.innerHTML=input6.value;
+                td7.innerHTML=input7.value;
+                td8.append(button1);
+                td9.append(button2);
+                tr.setAttribute("class","p6")
+
+                tr.onmouseover= function () {
+                    tr.setAttribute("class","p7")
+                }
+                tr.onmouseout= function () {
+                    tr.setAttribute("class","p6")
+                }
+                td8.onclick= function () {
+                td1.innerHTML=input1.value;
+                td2.innerHTML=input2.value;
+                td3.innerHTML=input3.value;
+                td4.innerHTML=input4.value;
+                td5.innerHTML=input5.value;
+                td6.innerHTML=input6.value;
+                td7.innerHTML=input7.value;
+                }
+
+                td9.onclick= function(){
+                    tbody.removeChild(tr);
+                }
+
+            }
+        }
+        document.getElementById("clian").onclick=function () {
+            let input1=document.getElementById("i1");
+            let input2=document.getElementById("i2");
+            let input3= document.getElementById("i3");
+            let input4=document.getElementById("i4");
+            let input5=document.getElementById("i5");
+            let input6=document.getElementById("i6");
+            let input7=document.getElementById("i7");
+            input1.value= "";
+            input2.value= "";
+            input3.value= "";
+            input4.value= "";
+            input5.value= "";
+            input6.value= "";
+            input7.value= "";
+        }
+
+    </script>
+</body>
+</html>
